@@ -77,11 +77,11 @@
   .mbtn.primary { background: var(--navy); color: #fff; }
   .mbtn.danger { background: var(--red); color: #fff; }
   .sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .site { border: 2px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; font-weight: 800; color: var(--navy); font-size: 18px; }
+  .site { border: 2px solid var(--line); border-radius: 12px; padding: 9px 8px; text-align: center; font-weight: 800; color: var(--navy); font-size: 18px; }
   .site small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; margin-top: 3px; }
   .site.on { background: var(--navy); color: #fff; border-color: var(--navy); }
   .site.on small { color: #C7D2E3; }
-  .sec { font-size: 14px; font-weight: 800; color: var(--muted); margin: 16px 0 8px; }
+  .sec { font-size: 14px; font-weight: 800; color: var(--muted); margin: 12px 0 6px; }
   .toggle { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
   .toggle span { font-weight: 700; }
   .toggle small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 2px; }
@@ -180,8 +180,16 @@
 // ===================== 설정 =====================
 const TARGET = 400;
 // [지점, 목표, 일자]
-const SITES_MAIN = [['서면역', 100, '12/14 월'], ['동래역', 110, '12/15 화'], ['수영역', 100, '12/16 수'], ['동백역', 45, '12/17 목 오전'], ['해운대역', 45, '12/17 목 오후']];
-const SITES_EXTRA = ['온천장역', '광안역', '센텀시티역', '중동역', '기타'];
+const SITES_MAIN = [['하단역', 55, '12/14 월 오후'], ['서면역', 85, '12/14·15 저녁'], ['덕천역', 55, '12/15 화 오후'], ['동래역', 60, '12/16 수 오후'],
+  ['연산역', 55, '12/16 수 저녁'], ['수영역', 45, '12/17 목 오전'], ['동백역', 20, '12/17 목 오후'], ['해운대역', 25, '12/17 목 오후']];
+const SITES_EXTRA = ['당리역', '구포역', '온천장역', '시청역', '광안역', '센텀시티역', '중동역', '기타'];
+// 거점 → 권역 (지역 균형 점검용)
+const AREAS = [
+  ['서부산', 110, ['하단역', '덕천역', '당리역', '구포역']],
+  ['도심·원도심', 85, ['서면역']],
+  ['동래·남구', 115, ['동래역', '연산역', '온천장역', '시청역']],
+  ['해운대 인접', 90, ['수영역', '동백역', '해운대역', '광안역', '센텀시티역', '중동역']],
+];
 const Q2 = ['안 가봤다', '1번', '2번 이상'];
 const Q3 = [['2026', '올해 (2026년)'], ['2025', '작년 (2025년)'], ['이전', '그 이전']];
 const REASON_A = ['가격이 비싸서', '멀거나 교통·주차가 불편해서', '어떤 곳인지 잘 몰라서, 처음 들어봐서', '외국인 관광객이 많은 곳 같아서',
@@ -338,10 +346,14 @@ function renderDash() {
     const o = bySite[r.site];
     if (r.outcome === '완료') { if (r.boost) o.boost++; else o.done++; }
     else if (r.outcome === '거절') o.ref++; else if (r.outcome === '중단') o.stop++; });
-  const east = C.filter((r) => ['수영역', '동백역', '해운대역', '광안역', '센텀시티역', '중동역'].includes(r.site)).length;
-  if (n >= 40 && east / n > 0.5) h += `<div class="warn">해운대·수영 지역 거점의 완료가 전체의 ${pct(east, n)}%입니다. 이 지역은 방문 경험자가 많을 수 있어 목표 인원을 넘기지 않는 게 좋습니다.</div>`;
+  const over = AREAS.map(([nm, tg, sites]) => [nm, tg, C.filter((r) => sites.includes(r.site)).length]).filter(([, tg, c]) => c > tg * 1.1);
+  if (over.length) h += `<div class="warn">${over.map(([nm, tg, c]) => `${nm} ${c}명 (목표 ${tg}명)`).join(', ')}: 목표를 넘었습니다. 다른 권역을 먼저 채우세요.</div>`;
 
   h += `<div class="twocol"><div>`;
+  h += `<h3>권역별 (거점 기준)</h3><table><tr><th>권역</th><th>완료</th><th>목표</th><th></th></tr>`;
+  AREAS.forEach(([nm, tg, sites]) => { const c = C.filter((r) => sites.includes(r.site)).length;
+    h += `<tr><td>${nm}</td><td class="${c >= tg ? 'done' : ''}">${c}</td><td>${tg}</td><td><div class="pbar"><i style="width:${Math.min(100, c / tg * 100)}%"></i></div></td></tr>`; });
+  h += `</table>`;
   // site table
   h += `<h3>지점별</h3><table><tr><th>지점</th><th>완료</th><th>목표</th><th>거절</th><th>중단</th></tr>`;
   const names = [...SITES_MAIN.map((x) => x[0]), ...SITES_EXTRA].filter((nm) => bySite[nm]);
