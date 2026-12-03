@@ -134,9 +134,9 @@
   <div class="modal">
     <h2>조사 지점</h2>
     <p>지점에 도착하면 먼저 선택하세요. 이후 모든 응답에 이 지점이 기록됩니다.</p>
-    <div class="sec">계획 지점</div>
+    <div class="sec">일정별 거점</div>
     <div class="sites" id="sitesMain"></div>
-    <div class="sec">보충 지점</div>
+    <div class="sec">보충 (같은 날 근처 역)</div>
     <div class="sites" id="sitesExtra"></div>
     <div class="toggle" onclick="toggleBoost()">
       <div><span>추가 표본 모드</span><small>400명 완료 후 방문자만 더 모을 때. 안 가본 사람은 방문 여부 문항에서 바로 종료하며, 방문률 계산에서 빠집니다.</small></div>
@@ -179,8 +179,9 @@
 <script>
 // ===================== 설정 =====================
 const TARGET = 400;
-const SITES_MAIN = [['서면역', 90], ['동래역', 55], ['연산역', 55], ['하단역', 55], ['덕천역', 55], ['센텀시티역', 45], ['수영역', 45]];
-const SITES_EXTRA = ['기장역', '명지', '남포역', '부산대역', '구서역', '경성대·부경대역', '사상역', '기타'];
+// [지점, 목표, 일자]
+const SITES_MAIN = [['서면역', 100, '12/14 월'], ['동래역', 110, '12/15 화'], ['수영역', 100, '12/16 수'], ['동백역', 45, '12/17 목 오전'], ['해운대역', 45, '12/17 목 오후']];
+const SITES_EXTRA = ['온천장역', '광안역', '센텀시티역', '중동역', '기타'];
 const Q2 = ['안 가봤다', '1번', '2번 이상'];
 const Q3 = [['2026', '올해 (2026년)'], ['2025', '작년 (2025년)'], ['이전', '그 이전']];
 const REASON_A = ['가격이 비싸서', '멀거나 교통·주차가 불편해서', '어떤 곳인지 잘 몰라서, 처음 들어봐서', '외국인 관광객이 많은 곳 같아서',
@@ -303,8 +304,8 @@ function undo() {
 
 // ===================== 지점 =====================
 function openSites() {
-  const mk = (name, target) => `<button class="site ${db.site === name ? 'on' : ''}" onclick="setSite('${name}')">${name}<small>${target ? '목표 ' + target + '명' : '보충'} · 완료 ${completes().filter((r) => r.site === name).length}</small></button>`;
-  $('sitesMain').innerHTML = SITES_MAIN.map(([n, t]) => mk(n, t)).join('');
+  const mk = (name, target, day) => `<button class="site ${db.site === name ? 'on' : ''}" onclick="setSite('${name}')">${name}<small>${day ? day + ' · ' : ''}${target ? '목표 ' + target + '명' : '보충'} · 완료 ${completes().filter((r) => r.site === name).length}</small></button>`;
+  $('sitesMain').innerHTML = SITES_MAIN.map(([n, t, d]) => mk(n, t, d)).join('');
   $('sitesExtra').innerHTML = SITES_EXTRA.map((n) => mk(n)).join('');
   $('boostSw').classList.toggle('on', db.boost);
   $('siteOv').classList.add('show');
@@ -337,8 +338,8 @@ function renderDash() {
     const o = bySite[r.site];
     if (r.outcome === '완료') { if (r.boost) o.boost++; else o.done++; }
     else if (r.outcome === '거절') o.ref++; else if (r.outcome === '중단') o.stop++; });
-  const heavy = Object.entries(bySite).filter(([, o]) => n >= 40 && o.done / n > 0.25).map(([s]) => s);
-  if (heavy.length) h += `<div class="warn">${heavy.join(', ')}의 완료가 전체의 25%를 넘었습니다. 다른 지점 비중을 늘리세요.</div>`;
+  const east = C.filter((r) => ['수영역', '동백역', '해운대역', '광안역', '센텀시티역', '중동역'].includes(r.site)).length;
+  if (n >= 40 && east / n > 0.5) h += `<div class="warn">해운대·수영 지역 거점의 완료가 전체의 ${pct(east, n)}%입니다. 이 지역은 방문 경험자가 많을 수 있어 목표 인원을 넘기지 않는 게 좋습니다.</div>`;
 
   h += `<div class="twocol"><div>`;
   // site table
