@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="오아시스 조사">
+<title>오아시스 부산 시민 조사 기록</title>
+<style>
+  :root {
+    --navy: #1F3864; --blue: #2E75B6; --sky: #DDEBF7; --bg: #F3F5F9; --card: #FFFFFF;
+    --line: #C9D3E3; --muted: #6B7280; --text: #111827;
+    --red: #B42318; --redbg: #FCE8E6; --amber: #92400E; --amberbg: #FEF3C7; --green: #2F6B2F; --greenbg: #E5F2E0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { height: 100%; }
+  body {
+    font-family: -apple-system, "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif;
+    background: var(--bg); color: var(--text); -webkit-user-select: none; user-select: none;
+    touch-action: manipulation; overscroll-behavior: none;
+  }
+  button { font: inherit; color: inherit; border: none; background: none; cursor: pointer; touch-action: manipulation; }
+  .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); gap: 12px; }
+
+  /* top bar */
+  .top { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+  .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 600; color: var(--navy); white-space: nowrap; }
+  .chip.bk { background: #fff; color: var(--muted); }
+  .chip.bk.due { background: var(--redbg); border-color: #F4B4AE; color: var(--red); }
+  .chip.boost { background: var(--amberbg); border-color: #F5D58A; color: var(--amber); }
+  .top .grow { flex: 1; }
+  .prog { display: flex; align-items: center; gap: 10px; min-width: 260px; }
+  .prog .bar { flex: 1; height: 10px; background: #E5E7EB; border-radius: 5px; overflow: hidden; }
+  .prog .bar i { display: block; height: 100%; background: var(--blue); }
+  .prog b { font-size: 18px; color: var(--navy); }
+  .iconbtn { background: var(--navy); color: #fff; border-radius: 10px; padding: 9px 14px; font-weight: 700; font-size: 15px; }
+  .iconbtn.light { background: var(--card); color: var(--navy); border: 1px solid var(--line); }
+
+  /* question area */
+  .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
+  .crumb { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 15px; margin-bottom: 6px; min-height: 30px; }
+  .crumb button { color: var(--navy); font-weight: 700; font-size: 16px; padding: 4px 8px; }
+  .q { font-size: 28px; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.3px; }
+  .q small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  .grid { flex: 1; display: grid; gap: 10px; min-height: 0; }
+  .g4 { grid-template-columns: repeat(4, 1fr); }
+  .g3 { grid-template-columns: repeat(3, 1fr); }
+  .g1 { grid-template-columns: 1fr; }
+  .g2 { grid-template-columns: 1fr 1fr; }
+  .opt.yes { background: #EEF4FB; border-color: #9DC3E6; }
+  .opt.no { background: var(--redbg); border-color: #F4B4AE; color: var(--red); }
+  .opt.no small { color: #C2574D; }
+  .actions.two { grid-template-columns: 1fr 1fr; }
+  .opt { background: #fff; border: 2px solid var(--line); border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; font-weight: 800; color: var(--navy); font-size: 22px; line-height: 1.3; padding: 8px; transition: transform .05s; }
+  .opt:active { transform: scale(0.98); background: var(--sky); }
+  .opt small { font-size: 14px; font-weight: 500; color: var(--muted); margin-top: 4px; }
+  .opt.full { background: #E5E7EB; border-color: #E5E7EB; color: #9CA3AF; }
+  .opt.full small { color: #9CA3AF; }
+  .opt.big { font-size: 34px; }
+  .opt .reg { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
+  .reason .opt { font-size: 24px; font-weight: 700; }
+  .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
+  .act { border-radius: 12px; padding: 16px 0; font-size: 19px; font-weight: 800; }
+  .act.out { background: var(--redbg); color: var(--red); }
+  .act.ref { background: var(--amberbg); color: var(--amber); }
+  .act.undo { background: #E5E7EB; color: #374151; }
+  .stop { margin-top: 10px; align-self: flex-end; color: var(--red); font-weight: 700; font-size: 15px; padding: 6px 10px; }
+
+  /* overlays */
+  .overlay { position: fixed; inset: 0; background: rgba(17,24,39,.45); display: none; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
+  .overlay.show { display: flex; }
+  .modal { background: #fff; border-radius: 18px; width: min(760px, 100%); max-height: 92vh; overflow: auto; padding: 22px; -webkit-user-select: text; user-select: text; }
+  .modal h2 { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
+  .modal p { color: var(--muted); font-size: 15px; margin-bottom: 14px; line-height: 1.5; }
+  .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .mbtn { border-radius: 12px; padding: 13px 20px; font-weight: 800; font-size: 17px; background: #E5E7EB; color: #374151; }
+  .mbtn.primary { background: var(--navy); color: #fff; }
+  .mbtn.danger { background: var(--red); color: #fff; }
+  .sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .site { border: 2px solid var(--line); border-radius: 12px; padding: 14px 10px; text-align: center; font-weight: 800; color: var(--navy); font-size: 18px; }
+  .site small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; margin-top: 3px; }
+  .site.on { background: var(--navy); color: #fff; border-color: var(--navy); }
+  .site.on small { color: #C7D2E3; }
+  .sec { font-size: 14px; font-weight: 800; color: var(--muted); margin: 16px 0 8px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
+  .toggle span { font-weight: 700; }
+  .toggle small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 2px; }
+  .sw { width: 54px; height: 32px; border-radius: 16px; background: #D1D5DB; position: relative; flex: none; }
+  .sw::after { content: ""; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .15s; }
+  .sw.on { background: var(--amber); }
+  .sw.on::after { left: 25px; }
+
+  /* dashboard */
+  .dash { -webkit-user-select: text; user-select: text; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+  .kpi { background: var(--bg); border-radius: 12px; padding: 12px; }
+  .kpi b { display: block; font-size: 28px; color: var(--navy); }
+  .kpi span { font-size: 13px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; }
+  th, td { padding: 7px 8px; border-bottom: 1px solid #E5E7EB; text-align: center; }
+  th { color: var(--muted); font-weight: 600; font-size: 13px; background: #F9FAFB; }
+  td:first-child, th:first-child { text-align: left; }
+  tr.sub td { background: #F3F6FA; font-weight: 800; color: var(--navy); }
+  .pbar { height: 8px; background: #E5E7EB; border-radius: 4px; overflow: hidden; min-width: 80px; }
+  .pbar i { display: block; height: 100%; background: #5B9BD5; }
+  .done { color: var(--green); font-weight: 800; }
+  .dnote { background: var(--bg); color: var(--muted); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
+  .warn { background: var(--amberbg); color: var(--amber); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; font-weight: 600; }
+  .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .dash h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+
+  .toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 999px; font-weight: 800; font-size: 18px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  .toast.show { opacity: 1; }
+  .banner { background: var(--redbg); color: var(--red); padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; display: none; }
+  .banner.show { display: block; }
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="banner" id="banner">이 기기에 저장할 수 없습니다. 새로고침하면 기록이 사라지니 CSV를 자주 내보내세요.</div>
+  <div class="top">
+    <button class="chip" id="siteChip" onclick="openSites()">지점 선택</button>
+    <span class="chip boost" id="boostChip" style="display:none">추가 표본 모드</span>
+    <button class="chip bk" id="bkChip" onclick="exportCSV()" style="display:none"></button>
+    <div class="grow"></div>
+    <div class="prog"><div class="bar"><i id="progBar" style="width:0%"></i></div><b id="progText">0 / 400</b></div>
+    <button class="iconbtn" onclick="openDash()">집계</button>
+  </div>
+  <div class="screen" id="screen"></div>
+</div>
+
+<!-- site picker -->
+<div class="overlay" id="siteOv">
+  <div class="modal">
+    <h2>조사 지점</h2>
+    <p>지점에 도착하면 먼저 선택하세요. 이후 모든 응답에 이 지점이 기록됩니다.</p>
+    <div class="sec">계획 지점</div>
+    <div class="sites" id="sitesMain"></div>
+    <div class="sec">보충 지점</div>
+    <div class="sites" id="sitesExtra"></div>
+    <div class="toggle" onclick="toggleBoost()">
+      <div><span>추가 표본 모드</span><small>400명 완료 후 방문자만 더 모을 때. 안 가본 사람은 방문 여부 문항에서 바로 종료하며, 방문률 계산에서 빠집니다.</small></div>
+      <div class="sw" id="boostSw"></div>
+    </div>
+    <div class="row"><button class="mbtn primary" onclick="closeSites()">확인</button></div>
+  </div>
+</div>
+
+<!-- confirm -->
+<div class="overlay" id="cfmOv" style="z-index:15">
+  <div class="modal" style="width:min(560px,100%)">
+    <h2 id="cfmTitle"></h2>
+    <p id="cfmText"></p>
+    <div class="row"><button class="mbtn" id="cfmNo">취소</button><button class="mbtn primary" id="cfmYes">확인</button></div>
+  </div>
+</div>
+
+<!-- dashboard -->
+<div class="overlay" id="dashOv">
+  <div class="modal dash" style="width:min(1000px,100%)">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+      <h2>실시간 집계</h2>
+      <button class="mbtn primary" onclick="closeDash()">닫기</button>
+    </div>
+    <div id="dashBody"></div>
+    <div class="row" style="justify-content:space-between">
+      <button class="mbtn danger" onclick="resetAll()">전체 기록 삭제</button>
+      <div style="display:flex;gap:10px">
+        <button class="mbtn" onclick="document.getElementById('csvIn').click()">CSV로 복원</button>
+        <button class="mbtn primary" onclick="exportCSV()">CSV 내보내기</button>
+      </div>
+      <input type="file" id="csvIn" accept=".csv,text/csv" style="display:none" onchange="importCSV(this)">
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ===================== 설정 =====================
+const TARGET = 400;
+const SITES_MAIN = [['서면역', 90], ['동래역', 55], ['연산역', 55], ['하단역', 55], ['덕천역', 55], ['센텀시티역', 45], ['수영역', 45]];
+const SITES_EXTRA = ['기장역', '명지', '남포역', '부산대역', '구서역', '경성대·부경대역', '사상역', '기타'];
+const Q2 = ['안 가봤다', '1번', '2번 이상'];
+const Q3 = [['2026', '올해 (2026년)'], ['2025', '작년 (2025년)'], ['이전', '그 이전']];
+const REASON_A = ['가격이 비싸서', '멀거나 교통·주차가 불편해서', '어떤 곳인지 잘 몰라서, 처음 들어봐서', '외국인 관광객이 많은 곳 같아서',
+  '워터파크·스파에 관심이 없어서', '다른 곳(타 워터파크·찜질방 등)을 이용해서', '시간이나 같이 갈 사람이 없어서', '기타'];
+const REASON_B = ['가격이 비싸거나 올라서', '연간권·할인 혜택이 줄어서', '너무 붐비고 대기가 길어서', '외국인 관광객이 많아져서',
+  '시설·놀거리가 기대보다 부족해서', '청결·서비스가 아쉬워서', '한 번(몇 번) 가 본 걸로 충분해서', '아직 기회가 없었을 뿐 (다시 갈 생각 있음)', '기타'];
+const CIRCLE = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
+
+// ===================== 저장 =====================
+const KEY = 'oasisSurvey.v3';
+let db = { records: [], site: '', boost: false, nextId: 1, bkCount: 0, bkAt: '' };
+let canStore = true;
+function load() {
+  try { const s = localStorage.getItem(KEY); if (s) db = Object.assign(db, JSON.parse(s)); }
+  catch (e) { canStore = false; }
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(db)); canStore = true; }
+  catch (e) { canStore = false; }
+  document.getElementById('banner').classList.toggle('show', !canStore);
+}
+
+// ===================== 상태 =====================
+let step = 'q2';
+let cur = {};
+const pad = (n) => String(n).padStart(2, '0');
+function nowParts() {
+  const d = new Date();
+  return { iso: d.toISOString(), date: `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`, time: `${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}` };
+}
+const main = () => db.records.filter((r) => !r.boost);
+const completes = () => main().filter((r) => r.outcome === '완료');
+
+function addRecord(outcome, extra = {}) {
+  const t = nowParts();
+  const rec = {
+    id: db.nextId++, iso: t.iso, date: t.date, time: t.time, site: db.site, boost: db.boost, outcome,
+    q2: cur.q2 || '', q3: cur.q3 || '',
+    q4type: '', q4no: '', q4text: '', ...extra,
+  };
+  db.records.push(rec); save();
+  cur = {}; step = 'q2';
+  render();
+  const n = completes().length;
+  toast(outcome === '완료' ? (db.boost ? '저장됨 (추가 표본)' : `저장됨 · 완료 ${n} / ${TARGET}`) : `${outcome} 기록됨`);
+}
+
+// ===================== 화면 =====================
+const $ = (id) => document.getElementById(id);
+function render() {
+  const n = completes().length;
+  $('progBar').style.width = Math.min(100, n / TARGET * 100) + '%';
+  $('progText').textContent = `${n} / ${TARGET}`;
+  const siteDone = completes().filter((r) => r.site === db.site).length;
+  const st = SITES_MAIN.find((s) => s[0] === db.site);
+  $('siteChip').textContent = db.site ? `${db.site} · ${siteDone}${st ? ' / ' + st[1] : '명'}` : '지점 선택';
+  $('boostChip').style.display = db.boost ? '' : 'none';
+  const unsaved = db.records.length - (db.bkCount || 0);
+  const bk = $('bkChip');
+  bk.style.display = db.records.length ? '' : 'none';
+  bk.textContent = unsaved > 0 ? `백업 안 된 기록 ${unsaved}건` : '백업 완료';
+  bk.classList.toggle('due', unsaved >= 20);
+
+  const s = $('screen');
+  if (step === 'q2') {
+    s.innerHTML = `<div class="crumb"><span>${db.site || '지점을 먼저 선택하세요'}</span><span></span></div>
+      <div class="q">클럽디 오아시스 가보셨어요? 몇 번 가보셨어요?</div>
+      <div class="grid g1">
+        <button class="opt big" onclick="pickQ2(0)">안 가봤다<small>${db.boost ? '→ 종료 (추가 표본)' : '→ 안 간 이유'}</small></button>
+        <button class="opt big" onclick="pickQ2(1)">1번<small>→ 마지막 방문 시기</small></button>
+        <button class="opt big" onclick="pickQ2(2)">2번 이상<small>→ 마지막 방문 시기</small></button>
+      </div>
+      <div class="actions two">
+        <button class="act ref" onclick="endEarly('거절')">거절</button>
+        <button class="act undo" onclick="undo()">↶ 실행 취소</button></div>`;
+  } else if (step === 'q3') {
+    s.innerHTML = `<div class="crumb"><span>${cur.q2}</span><button onclick="back()">← 이전</button></div>
+      <div class="q">마지막으로 가신 게 언제예요?</div>
+      <div class="grid g1">${Q3.map(([k, label]) => `<button class="opt big" onclick="pickQ3('${k}')">${label}</button>`).join('')}</div>
+      <button class="stop" onclick="stopMid()">응답 중단</button>`;
+  } else if (step === 'q4a' || step === 'q4b') {
+    const isA = step === 'q4a'; const list = isA ? REASON_A : REASON_B;
+    s.innerHTML = `<div class="crumb"><span>${cur.q2}${cur.q3 ? ' · ' + cur.q3 : ''}</span><button onclick="back()">← 이전</button></div>
+      <div class="q">${isA ? '안 가본 가장 큰 이유 하나는?' : '다시(요즘) 안 가는 가장 큰 이유 하나는?'}</div>
+      <div class="grid g3 reason">${list.map((t, i) => `<button class="opt" onclick="pickReason(${i})">${CIRCLE[i]} ${t}</button>`).join('')}</div>
+      <button class="stop" onclick="stopMid()">응답 중단</button>`;
+  }
+}
+
+function needSite() { if (!db.site) { openSites(); return true; } return false; }
+function pickQ2(i) {
+  if (needSite()) return;
+  cur = { q2: Q2[i] };
+  if (i === 0) { if (db.boost) addRecord('완료'); else { step = 'q4a'; render(); } }
+  else { step = 'q3'; render(); }
+}
+function pickQ3(k) {
+  cur.q3 = k;
+  if (cur.q2 === '2번 이상' && k === '2026') addRecord('완료');
+  else { step = 'q4b'; render(); }
+}
+function pickReason(i) {
+  const isA = step === 'q4a'; const list = isA ? REASON_A : REASON_B;
+  addRecord('완료', { q4type: isA ? 'A' : 'B', q4no: i + 1, q4text: list[i] });
+}
+function back() {
+  if (step === 'q3') { step = 'q2'; delete cur.q3; }
+  else if (step === 'q4a') { step = 'q2'; }
+  else if (step === 'q4b') { step = 'q3'; delete cur.q3; }
+  render();
+}
+function endEarly(outcome) { if (needSite()) return; cur = {}; addRecord(outcome); }
+function stopMid() { confirmBox('응답 중단', '지금까지의 답을 "중단"으로 기록하고 처음 화면으로 돌아갑니다.', () => addRecord('중단'), '중단 기록'); }
+function undo() {
+  const last = db.records[db.records.length - 1];
+  if (!last) { toast('지울 기록이 없습니다'); return; }
+  const desc = [last.time, last.site, last.outcome, last.q2, last.q3, last.q4text].filter(Boolean).join(' · ');
+  confirmBox('직전 기록 삭제', `${desc}\n이 기록 1건을 지웁니다.`, () => { db.records.pop(); save(); render(); toast('직전 기록을 지웠습니다'); }, '삭제');
+}
+
+// ===================== 지점 =====================
+function openSites() {
+  const mk = (name, target) => `<button class="site ${db.site === name ? 'on' : ''}" onclick="setSite('${name}')">${name}<small>${target ? '목표 ' + target + '명' : '보충'} · 완료 ${completes().filter((r) => r.site === name).length}</small></button>`;
+  $('sitesMain').innerHTML = SITES_MAIN.map(([n, t]) => mk(n, t)).join('');
+  $('sitesExtra').innerHTML = SITES_EXTRA.map((n) => mk(n)).join('');
+  $('boostSw').classList.toggle('on', db.boost);
+  $('siteOv').classList.add('show');
+}
+function setSite(n) { db.site = n; save(); openSites(); render(); }
+function toggleBoost() { db.boost = !db.boost; save(); $('boostSw').classList.toggle('on', db.boost); render(); }
+function closeSites() { $('siteOv').classList.remove('show'); render(); }
+
+// ===================== 집계 =====================
+function openDash() { renderDash(); $('dashOv').classList.add('show'); }
+function closeDash() { $('dashOv').classList.remove('show'); }
+function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
+function renderDash() {
+  const C = completes(); const n = C.length;
+  const cnt = (k) => C.filter((r) => r.q2 === k).length;
+  const none = cnt('안 가봤다'), once = cnt('1번'), multi = cnt('2번 이상');
+  const visitors = once + multi;
+  const lapsed = db.records.filter((r) => r.outcome === '완료' && r.q4type === 'B');
+  const boostN = db.records.filter((r) => r.boost && r.outcome === '완료').length;
+  const unsaved = db.records.length - (db.bkCount || 0);
+  let h = `<div class="${unsaved >= 20 ? 'warn' : 'dnote'}" style="margin-bottom:10px">마지막 백업: ${db.bkAt || '없음'} · 백업 안 된 기록 ${unsaved}건</div>
+  <div class="kpis">
+    <div class="kpi"><b>${n}</b><span>완료 / ${TARGET} (${pct(n, TARGET)}%)</span></div>
+    <div class="kpi"><b>${pct(visitors, n)}%</b><span>방문 경험률<br>방문자 ${visitors} ÷ 완료 ${n}</span></div>
+    <div class="kpi"><b>${pct(multi, visitors)}%</b><span>재방문율<br>2번 이상 ${multi} ÷ 방문자 ${visitors}</span></div>
+    <div class="kpi"><b>${lapsed.length}</b><span>다시 안 가는 이유 응답${boostN ? '<br>(추가 표본 포함)' : ''}</span></div></div>`;
+
+  const bySite = {};
+  db.records.forEach((r) => { bySite[r.site] = bySite[r.site] || { done: 0, ref: 0, stop: 0, boost: 0 };
+    const o = bySite[r.site];
+    if (r.outcome === '완료') { if (r.boost) o.boost++; else o.done++; }
+    else if (r.outcome === '거절') o.ref++; else if (r.outcome === '중단') o.stop++; });
+  const heavy = Object.entries(bySite).filter(([, o]) => n >= 40 && o.done / n > 0.25).map(([s]) => s);
+  if (heavy.length) h += `<div class="warn">${heavy.join(', ')}의 완료가 전체의 25%를 넘었습니다. 다른 지점 비중을 늘리세요.</div>`;
+
+  h += `<div class="twocol"><div>`;
+  // site table
+  h += `<h3>지점별</h3><table><tr><th>지점</th><th>완료</th><th>목표</th><th>거절</th><th>중단</th></tr>`;
+  const names = [...SITES_MAIN.map((x) => x[0]), ...SITES_EXTRA].filter((nm) => bySite[nm]);
+  names.forEach((nm) => { const o = bySite[nm]; const tg = (SITES_MAIN.find((x) => x[0] === nm) || [])[1];
+    h += `<tr><td>${nm}</td><td class="${tg && o.done >= tg ? 'done' : ''}">${o.done}${o.boost ? ` (+${o.boost})` : ''}</td><td>${tg || '-'}</td><td>${o.ref}</td><td>${o.stop}</td></tr>`; });
+  if (!names.length) h += `<tr><td colspan="5" style="text-align:center;color:#6B7280">아직 기록이 없습니다</td></tr>`;
+  h += `</table>`;
+  // visit distribution
+  h += `<h3>방문 여부·횟수</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
+    <tr><td>안 가봤다</td><td>${none}</td><td>${pct(none, n)}%</td></tr>
+    <tr><td>1번</td><td>${once}</td><td>${pct(once, n)}%</td></tr>
+    <tr><td>2번 이상</td><td>${multi}</td><td>${pct(multi, n)}%</td></tr></table>`;
+  // last visit
+  const V = C.filter((r) => r.q2 === '1번' || r.q2 === '2번 이상');
+  const lv = (k) => V.filter((r) => r.q3 === k).length;
+  h += `<h3>마지막 방문 시기 (방문자 ${V.length}명)</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
+    ${Q3.map(([k, label]) => `<tr><td>${label}</td><td>${lv(k)}</td><td>${pct(lv(k), V.length)}%</td></tr>`).join('')}</table>`;
+  // daily
+  const byDay = {};
+  C.forEach((r) => { byDay[r.date] = (byDay[r.date] || 0) + 1; });
+  h += `<h3>일자별 완료</h3><table><tr><th>날짜</th><th>완료</th></tr>`;
+  Object.entries(byDay).forEach(([d, c]) => { h += `<tr><td>${d}</td><td>${c}</td></tr>`; });
+  if (!Object.keys(byDay).length) h += `<tr><td colspan="2" style="text-align:center;color:#6B7280">-</td></tr>`;
+  h += `</table></div><div>`;
+  const reasonTable = (type, list, title) => {
+    const rs = db.records.filter((r) => r.outcome === '완료' && r.q4type === type); const tot = rs.length;
+    let t = `<h3>${title} (${tot}명)</h3><table><tr><th>보기</th><th>응답</th><th>비율</th></tr>`;
+    list.map((txt, i) => [txt, rs.filter((r) => r.q4no === i + 1).length]).sort((a, b) => b[1] - a[1])
+      .forEach(([txt, c]) => { t += `<tr><td>${txt}</td><td>${c}</td><td>${pct(c, tot)}%</td></tr>`; });
+    return t + `</table>`;
+  };
+  h += reasonTable('A', REASON_A, '안 가본 이유') + reasonTable('B', REASON_B, '다시 안 가는 이유');
+  h += `</div></div>`;
+  $('dashBody').innerHTML = h;
+}
+
+// ===================== 내보내기 =====================
+function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+async function exportCSV() {
+  const head = ['번호', '일시(UTC)', '날짜', '시각', '지점', '표본구분', '종료유형', '방문횟수', '마지막방문', '이유보기', '이유번호', '이유'];
+  const rows = db.records.map((r) => [r.id, r.iso, r.date, r.time, r.site, r.boost ? '추가' : '본조사', r.outcome, r.q2, r.q3, r.q4type, r.q4no, r.q4text]);
+  const csv = '﻿' + [head, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
+  const t = nowParts();
+  const name = `oasis_survey_${t.date.replace(/-/g, '')}_${t.time.slice(0, 5).replace(':', '')}.csv`;
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+  try {
+    const file = new File([blob], name, { type: 'text/csv' });
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file], title: name }); markBackup(); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name;
+  document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+  markBackup();
+}
+function markBackup() {
+  const t = nowParts(); db.bkCount = db.records.length; db.bkAt = `${t.date} ${t.time.slice(0, 5)}`; save(); render();
+  if ($('dashOv').classList.contains('show')) renderDash();
+}
+// CSV 복원: 내보낸 파일을 다시 읽어 기록을 되살림
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\n' || ch === '\r') { if (ch === '\r' && text[i + 1] === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }
+  return rows.filter((r) => r.some((c) => c !== ''));
+}
+function importCSV(input) {
+  const f = input.files && input.files[0]; input.value = '';
+  if (!f) return;
+  const rd = new FileReader();
+  rd.onload = () => {
+    const rows = parseCSV(String(rd.result));
+    const head = rows.shift() || [];
+    const ix = (k) => head.indexOf(k);
+    const need = ['번호', '날짜', '시각', '지점', '표본구분', '종료유형', '방문횟수'];
+    if (need.some((k) => ix(k) < 0)) { toast('이 도구에서 내보낸 CSV가 아닙니다'); return; }
+    const recs = rows.map((r) => ({
+      id: Number(r[ix('번호')]) || 0, iso: r[ix('일시(UTC)')] || '', date: r[ix('날짜')], time: r[ix('시각')], site: r[ix('지점')],
+      boost: r[ix('표본구분')] === '추가', outcome: r[ix('종료유형')], q2: r[ix('방문횟수')] || '', q3: r[ix('마지막방문')] || '',
+      q4type: r[ix('이유보기')] || '', q4no: r[ix('이유번호')] ? Number(r[ix('이유번호')]) : '', q4text: r[ix('이유')] || '',
+    }));
+    confirmBox('CSV로 복원', `지금 기록 ${db.records.length}건을 파일의 ${recs.length}건으로 바꿉니다.`, () => {
+      db.records = recs; db.nextId = recs.reduce((m, r) => Math.max(m, r.id), 0) + 1; db.bkCount = recs.length; save(); render(); renderDash();
+      toast(`${recs.length}건을 복원했습니다`);
+    }, '복원');
+  };
+  rd.readAsText(f, 'utf-8');
+}
+function resetAll() {
+  confirmBox('전체 기록 삭제', `기록 ${db.records.length}건을 모두 지웁니다. 되돌릴 수 없습니다. CSV를 먼저 내보냈는지 확인하세요.`, () => {
+    confirmBox('정말 삭제할까요?', '마지막 확인입니다.', () => { db = { records: [], site: db.site, boost: false, nextId: 1, bkCount: 0, bkAt: '' }; save(); renderDash(); render(); toast('전체 기록을 지웠습니다'); }, '삭제', true);
+  }, '계속', true);
+}
+
+// ===================== 공통 =====================
+function confirmBox(title, text, onYes, yesLabel = '확인', danger = false) {
+  $('cfmTitle').textContent = title; $('cfmText').textContent = text;
+  const y = $('cfmYes'); y.textContent = yesLabel; y.className = 'mbtn ' + (danger ? 'danger' : 'primary');
+  $('cfmOv').classList.add('show');
+  y.onclick = () => { $('cfmOv').classList.remove('show'); onYes(); };
+  $('cfmNo').onclick = () => $('cfmOv').classList.remove('show');
+}
+let toastTimer;
+function toast(msg) { const t = $('toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1300); }
+
+// 화면 꺼짐 방지 (지원하는 기기에서만)
+let wakeLock = null;
+async function keepAwake() { try { if ('wakeLock' in navigator && !wakeLock) { wakeLock = await navigator.wakeLock.request('screen'); wakeLock.addEventListener('release', () => { wakeLock = null; }); } } catch (e) {} }
+document.addEventListener('click', keepAwake, { once: false });
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') keepAwake(); });
+
+load(); save(); render();
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+if (!db.site) openSites();
+</script>
+</body>
+</html>
