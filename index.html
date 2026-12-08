@@ -23,7 +23,7 @@
   .app { display: flex; flex-direction: column; height: 100vh; height: 100dvh; padding: 14px 18px calc(14px + env(safe-area-inset-bottom)); gap: 12px; }
 
   /* top bar */
-  .top { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+  .top { display: flex; align-items: center; gap: 10px; font-size: 16px; flex-wrap: wrap; }
   .chip { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 14px; font-weight: 600; color: var(--navy); white-space: nowrap; }
   .chip.bk { background: #fff; color: var(--muted); }
   .chip.bk.due { background: var(--redbg); border-color: #F4B4AE; color: var(--red); }
@@ -38,8 +38,8 @@
 
   /* question area */
   .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; background: var(--card); border-radius: 16px; padding: 18px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-  .crumb { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 15px; margin-bottom: 6px; min-height: 30px; }
-  .crumb button { color: var(--navy); font-weight: 700; font-size: 16px; padding: 4px 8px; }
+  .crumb { display: flex; justify-content: space-between; align-items: center; color: var(--muted); font-size: 15px; margin-bottom: 6px; min-height: 30px; gap: 10px; }
+  .crumb button { color: var(--navy); font-weight: 700; font-size: 16px; padding: 4px 8px; white-space: nowrap; }
   .q { font-size: 28px; font-weight: 800; margin-bottom: 14px; letter-spacing: -0.3px; }
   .q small { display: block; font-size: 15px; font-weight: 500; color: var(--muted); margin-top: 4px; }
   .grid { flex: 1; display: grid; gap: 10px; min-height: 0; }
@@ -57,32 +57,42 @@
   .opt.full { background: #E5E7EB; border-color: #E5E7EB; color: #9CA3AF; }
   .opt.full small { color: #9CA3AF; }
   .opt.big { font-size: 34px; }
-  .opt .reg { font-size: 12px; font-weight: 700; color: var(--blue); margin-bottom: 2px; }
-  .reason .opt { font-size: 24px; font-weight: 700; }
+  .opt .reg { font-size: 12px; font-weight: 700; color: var(--blue); margin-top: 2px; }
+  .reason .opt { font-size: 22px; font-weight: 700; }
+  .opt.sel { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .opt.sel:active { background: var(--navy); }
+  .opt .rank { font-size: 13px; font-weight: 800; background: #fff; color: var(--navy); border-radius: 999px; padding: 2px 10px; margin-bottom: 4px; }
   .actions { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-top: 12px; }
   .act { border-radius: 12px; padding: 16px 0; font-size: 19px; font-weight: 800; }
   .act.out { background: var(--redbg); color: var(--red); }
   .act.ref { background: var(--amberbg); color: var(--amber); }
   .act.undo { background: #E5E7EB; color: #374151; }
+  .act.next { background: var(--navy); color: #fff; }
+  .act:disabled { opacity: .3; }
   .stop { margin-top: 10px; align-self: flex-end; color: var(--red); font-weight: 700; font-size: 15px; padding: 6px 10px; }
+  .foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 12px; }
+  .foot .act { flex: 1; }
+  .foot .stop { margin-top: 0; }
 
   /* overlays */
   .overlay { position: fixed; inset: 0; background: rgba(17,24,39,.45); display: none; align-items: center; justify-content: center; z-index: 10; padding: 20px; }
   .overlay.show { display: flex; }
   .modal { background: #fff; border-radius: 18px; width: min(760px, 100%); max-height: 92vh; overflow: auto; padding: 22px; -webkit-user-select: text; user-select: text; }
   .modal h2 { font-size: 22px; color: var(--navy); margin-bottom: 6px; }
-  .modal p { color: var(--muted); font-size: 15px; margin-bottom: 14px; line-height: 1.5; }
-  .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; }
+  .modal p { color: var(--muted); font-size: 15px; margin-bottom: 14px; line-height: 1.5; white-space: pre-line; }
+  .modal .row { display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
   .mbtn { border-radius: 12px; padding: 13px 20px; font-weight: 800; font-size: 17px; background: #E5E7EB; color: #374151; }
   .mbtn.primary { background: var(--navy); color: #fff; }
   .mbtn.danger { background: var(--red); color: #fff; }
+  .tin { width: 100%; font: inherit; font-size: 20px; padding: 12px 14px; border: 2px solid var(--line); border-radius: 12px; -webkit-user-select: text; user-select: text; }
+  .tin:focus { outline: none; border-color: var(--blue); }
   .sites { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
   .site { border: 2px solid var(--line); border-radius: 12px; padding: 9px 8px; text-align: center; font-weight: 800; color: var(--navy); font-size: 18px; }
   .site small { display: block; font-weight: 500; color: var(--muted); font-size: 13px; margin-top: 3px; }
   .site.on { background: var(--navy); color: #fff; border-color: var(--navy); }
   .site.on small { color: #C7D2E3; }
   .sec { font-size: 14px; font-weight: 800; color: var(--muted); margin: 12px 0 6px; }
-  .toggle { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 8px; }
+  .toggle { display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; margin-top: 14px; gap: 12px; }
   .toggle span { font-weight: 700; }
   .toggle small { display: block; color: var(--muted); font-weight: 400; font-size: 13px; margin-top: 2px; }
   .sw { width: 54px; height: 32px; border-radius: 16px; background: #D1D5DB; position: relative; flex: none; }
@@ -101,18 +111,41 @@
   th { color: var(--muted); font-weight: 600; font-size: 13px; background: #F9FAFB; }
   td:first-child, th:first-child { text-align: left; }
   tr.sub td { background: #F3F6FA; font-weight: 800; color: var(--navy); }
-  .pbar { height: 8px; background: #E5E7EB; border-radius: 4px; overflow: hidden; min-width: 80px; }
+  .pbar { height: 8px; background: #E5E7EB; border-radius: 4px; overflow: hidden; min-width: 60px; }
   .pbar i { display: block; height: 100%; background: #5B9BD5; }
   .done { color: var(--green); font-weight: 800; }
+  .low { color: var(--red); font-weight: 800; }
+  .high { color: var(--amber); font-weight: 800; }
   .dnote { background: var(--bg); color: var(--muted); border-radius: 10px; padding: 10px 12px; font-size: 14px; font-weight: 600; }
   .warn { background: var(--amberbg); color: var(--amber); border-radius: 10px; padding: 10px 12px; font-size: 14px; margin-bottom: 10px; font-weight: 600; }
   .twocol { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
   .dash h3 { font-size: 16px; color: var(--navy); margin: 14px 0 6px; }
+  .dash h3 small { font-weight: 500; color: var(--muted); font-size: 12px; }
 
-  .toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 999px; font-weight: 800; font-size: 18px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; }
+  .toast { position: fixed; left: 50%; bottom: 40px; transform: translateX(-50%); background: var(--navy); color: #fff; padding: 14px 26px; border-radius: 999px; font-weight: 800; font-size: 18px; opacity: 0; pointer-events: none; transition: opacity .2s; z-index: 20; white-space: nowrap; }
   .toast.show { opacity: 1; }
   .banner { background: var(--redbg); color: var(--red); padding: 10px 14px; border-radius: 10px; font-weight: 700; font-size: 14px; display: none; }
   .banner.show { display: block; }
+
+  /* 세로 휴대폰 화면 */
+  @media (max-width: 640px) {
+    .app { padding: 10px 10px calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
+    .prog { min-width: 0; flex: 1 1 100%; order: 5; }
+    .screen { padding: 12px; }
+    .q { font-size: 21px; margin-bottom: 10px; }
+    .q small { font-size: 13px; }
+    .g3, .g4 { grid-template-columns: repeat(2, 1fr); }
+    .grid { gap: 8px; }
+    .opt { font-size: 17px; border-radius: 12px; padding: 6px; }
+    .opt.big { font-size: 26px; }
+    .opt small { font-size: 12px; }
+    .reason .opt { font-size: 16px; }
+    .act { font-size: 16px; padding: 13px 0; }
+    .sites { grid-template-columns: 1fr 1fr; }
+    .kpis { grid-template-columns: 1fr 1fr; }
+    .twocol { grid-template-columns: 1fr; gap: 0; }
+    table { font-size: 13px; }
+  }
 </style>
 </head>
 <body>
@@ -134,15 +167,22 @@
   <div class="modal">
     <h2>조사 지점</h2>
     <p>지점에 도착하면 먼저 선택하세요. 이후 모든 응답에 이 지점이 기록됩니다.</p>
-    <div class="sec">일정별 거점</div>
     <div class="sites" id="sitesMain"></div>
-    <div class="sec">보충 (같은 날 근처 역)</div>
-    <div class="sites" id="sitesExtra"></div>
     <div class="toggle" onclick="toggleBoost()">
-      <div><span>추가 표본 모드</span><small>400명 완료 후 방문자만 더 모을 때. 안 가본 사람은 방문 여부 문항에서 바로 종료하며, 방문률 계산에서 빠집니다.</small></div>
+      <div><span>추가 표본 모드</span><small>400명 완료 후 방문자만 더 모을 때. 안 가본 사람은 방문 여부 문항에서 바로 종료하며, 방문률·권역·연령 집계에서 빠집니다.</small></div>
       <div class="sw" id="boostSw"></div>
     </div>
     <div class="row"><button class="mbtn primary" onclick="closeSites()">확인</button></div>
+  </div>
+</div>
+
+<!-- 기타 입력 -->
+<div class="overlay" id="etcOv" style="z-index:15">
+  <div class="modal" style="width:min(560px,100%)">
+    <h2>기타 내용</h2>
+    <p>응답자가 말한 이유를 짧게 적으세요. 비워 둬도 됩니다.</p>
+    <input class="tin" id="etcIn" maxlength="60" autocomplete="off" enterkeyhint="done">
+    <div class="row"><button class="mbtn" id="etcSkip">건너뛰기</button><button class="mbtn primary" id="etcOk">저장</button></div>
   </div>
 </div>
 
@@ -165,7 +205,7 @@
     <div id="dashBody"></div>
     <div class="row" style="justify-content:space-between">
       <button class="mbtn danger" onclick="resetAll()">전체 기록 삭제</button>
-      <div style="display:flex;gap:10px">
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
         <button class="mbtn" onclick="document.getElementById('csvIn').click()">CSV로 복원</button>
         <button class="mbtn primary" onclick="exportCSV()">CSV 내보내기</button>
       </div>
@@ -179,27 +219,35 @@
 <script>
 // ===================== 설정 =====================
 const TARGET = 400;
-// [지점, 목표, 일자]
-const SITES_MAIN = [['하단역', 55, '12/14 월 오후'], ['서면역', 85, '12/14·15 저녁'], ['덕천역', 55, '12/15 화 오후'], ['동래역', 60, '12/16 수 오후'],
-  ['연산역', 55, '12/16 수 저녁'], ['수영역', 45, '12/17 목 오전'], ['동백역', 20, '12/17 목 오후'], ['해운대역', 25, '12/17 목 오후']];
-const SITES_EXTRA = ['당리역', '구포역', '온천장역', '시청역', '광안역', '센텀시티역', '중동역', '기타'];
-// 거점 → 권역 (지역 균형 점검용)
+// [지점, 목표, 일정]
+const SITES = [['하단역', 55, '12/14 월 낮'], ['서면역', 85, '12/14·15 저녁'], ['덕천역', 55, '12/15 화 낮'], ['동래역', 60, '12/16 수 낮'],
+  ['연산역', 55, '12/16 수 저녁'], ['동백역', 20, '12/17 목 낮'], ['해운대역', 25, '12/17 목 낮'], ['수영역', 45, '12/17 목 저녁'], ['기타 장소', 0, '']];
+// 거점 → 권역 (지역 균형 점검용): [권역, 목표, 부산 인구 비중(%), 거점]  — 인구 비중: 행안부 주민등록 2026.10
 const AREAS = [
-  ['서부산', 110, ['하단역', '덕천역', '당리역', '구포역']],
-  ['도심·원도심', 85, ['서면역']],
-  ['동래·남구', 115, ['동래역', '연산역', '온천장역', '시청역']],
-  ['해운대 인접', 90, ['수영역', '동백역', '해운대역', '광안역', '센텀시티역', '중동역']],
+  ['서부산', 110, 27.5, ['하단역', '덕천역']],
+  ['도심·원도심', 85, 21.2, ['서면역']],
+  ['동래·남구', 115, 29.2, ['동래역', '연산역']],
+  ['해운대 인접', 90, 22.1, ['동백역', '해운대역', '수영역']],
 ];
-const Q2 = ['안 가봤다', '1번', '2번 이상'];
-const Q3 = [['2026', '올해 (2026년)'], ['2025', '작년 (2025년)'], ['이전', '그 이전']];
-const REASON_A = ['가격이 비싸서', '멀거나 교통·주차가 불편해서', '어떤 곳인지 잘 몰라서, 처음 들어봐서', '외국인 관광객이 많은 곳 같아서',
-  '워터파크·스파에 관심이 없어서', '다른 곳(타 워터파크·찜질방 등)을 이용해서', '시간이나 같이 갈 사람이 없어서', '기타'];
-const REASON_B = ['가격이 비싸거나 올라서', '연간권·할인 혜택이 줄어서', '너무 붐비고 대기가 길어서', '외국인 관광객이 많아져서',
-  '시설·놀거리가 기대보다 부족해서', '청결·서비스가 아쉬워서', '한 번(몇 번) 가 본 걸로 충분해서', '아직 기회가 없었을 뿐 (다시 갈 생각 있음)', '기타'];
+const areaOf = (site) => (AREAS.find((a) => a[3].includes(site)) || [''])[0];
+// 연령대: [이름, 부산 인구 비중(%)]  — 행안부 주민등록 2026.6, 20세 이상 기준
+const AGES = [['19~29세', 11.8], ['30대', 13.9], ['40대', 16.3], ['50대', 18.7], ['60대', 19.7], ['70대 이상', 19.7]];
+const Q1 = ['안 가봤다', '1번', '2번 이상'];
+// [저장값, 버튼, 보조 설명]
+const Q2 = [['1년 이내', '최근 1년 이내', '2025년 12월 이후'], ['1년 넘음', '1년 넘음', '2025년 11월 이전']];
+const REASONS = {
+  A: { q: '안 가본 이유가 뭐예요?', title: '안 가본 이유 (Q3-A)', list: ['가격이 비싸서', '멀거나 교통·주차가 불편해서', '어떤 곳인지 잘 몰라서, 처음 들어봐서', '외국인 관광객이 많은 곳 같아서',
+    '워터파크·스파에 관심이 없어서', '다른 곳(타 워터파크·찜질방 등)을 이용해서', '시간이나 같이 갈 사람이 없어서', '기타'] },
+  B: { q: '요즘 다시 안 가시는 이유가 뭐예요?', title: '다시 안 가는 이유 (Q3-B)', list: ['가격이 비싸거나 올라서', '연간권·할인 혜택이 줄어서', '너무 붐비고 대기가 길어서', '외국인 관광객이 많아져서',
+    '시설·놀거리가 기대보다 부족해서', '청결·서비스가 아쉬워서', '한두 번 가 봐서 더 새로울 게 없어서', '기타'] },
+  C: { q: '계속 가시는 이유가 뭐예요?', title: '계속 이용하는 이유 (Q3-C)', list: ['집·직장에서 가까워서', '연간권·할인 혜택이 좋아서', '시설·전망이 좋아서', '가족·아이와 가기 좋아서',
+    '스파·사우나로 쉬기 좋아서', '청결·서비스가 좋아서', '기타'] },
+};
+const Q4 = ['있다', '잘 모르겠다', '없다'];
 const CIRCLE = ['①', '②', '③', '④', '⑤', '⑥', '⑦', '⑧', '⑨'];
 
 // ===================== 저장 =====================
-const KEY = 'oasisSurvey.v3';
+const KEY = 'oasisSurvey.v4';
 let db = { records: [], site: '', boost: false, nextId: 1, bkCount: 0, bkAt: '' };
 let canStore = true;
 function load() {
@@ -213,8 +261,11 @@ function save() {
 }
 
 // ===================== 상태 =====================
-let step = 'q2';
-let cur = {};
+// 문항 순서: SQ1 거주 → SQ2 연령대 → Q1 방문 → Q2 시기 → Q3 이유 → Q4 의향
+const ORDER = ['sq1', 'sq2', 'q1', 'q2', 'q3', 'q4'];
+const FIELDS = { sq2: ['age'], q1: ['q1'], q2: ['q2'], q3: ['sel', 'etc'], q4: ['q4'] };
+let step = 'sq1';
+let cur = { hist: [] };
 const pad = (n) => String(n).padStart(2, '0');
 function nowParts() {
   const d = new Date();
@@ -222,30 +273,59 @@ function nowParts() {
 }
 const main = () => db.records.filter((r) => !r.boost);
 const completes = () => main().filter((r) => r.outcome === '완료');
+const isOut = (o) => String(o).startsWith('비대상');
 
-function addRecord(outcome, extra = {}) {
+// 이유 보기 종류: 안 가봤다 → A, 1년 넘음 → B, 1년 이내 + 2번 이상 → C
+function rtypeOf() {
+  if (cur.q1 === '안 가봤다') return 'A';
+  if (cur.q2 === '1년 넘음') return 'B';
+  return 'C';
+}
+
+function addRecord(outcome) {
   const t = nowParts();
+  const sel = cur.sel || [];
+  const type = sel.length ? rtypeOf() : '';
+  const list = type ? REASONS[type].list : [];
   const rec = {
     id: db.nextId++, iso: t.iso, date: t.date, time: t.time, site: db.site, boost: db.boost, outcome,
-    q2: cur.q2 || '', q3: cur.q3 || '',
-    q4type: '', q4no: '', q4text: '', ...extra,
+    age: cur.age || '', area: areaOf(db.site),
+    q1: cur.q1 || '', q2: cur.q2 || '',
+    rtype: type, r1no: sel[0] != null ? sel[0] + 1 : '', r1: sel[0] != null ? list[sel[0]] : '',
+    r2no: sel[1] != null ? sel[1] + 1 : '', r2: sel[1] != null ? list[sel[1]] : '',
+    etc: cur.etc || '', q4: cur.q4 || '',
   };
   db.records.push(rec); save();
-  cur = {}; step = 'q2';
+  cur = { hist: [] }; step = 'sq1';
   render();
   const n = completes().length;
   toast(outcome === '완료' ? (db.boost ? '저장됨 (추가 표본)' : `저장됨 · 완료 ${n} / ${TARGET}`) : `${outcome} 기록됨`);
 }
 
+function go(next) { cur.hist.push(step); step = next; render(); }
+function back() {
+  const prev = cur.hist.pop();
+  if (!prev) return;
+  ORDER.slice(ORDER.indexOf(prev)).forEach((s) => (FIELDS[s] || []).forEach((f) => delete cur[f]));
+  step = prev; render();
+}
+
 // ===================== 화면 =====================
 const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+function crumb() {
+  const path = [cur.age, cur.q1, cur.q2].filter(Boolean).join(' · ');
+  return `<div class="crumb"><span>${esc(path || db.site)}</span><button onclick="back()">← 이전</button></div>`;
+}
+const stopBtn = `<button class="stop" onclick="stopMid()">응답 중단</button>`;
+
 function render() {
   const n = completes().length;
   $('progBar').style.width = Math.min(100, n / TARGET * 100) + '%';
   $('progText').textContent = `${n} / ${TARGET}`;
   const siteDone = completes().filter((r) => r.site === db.site).length;
-  const st = SITES_MAIN.find((s) => s[0] === db.site);
-  $('siteChip').textContent = db.site ? `${db.site} · ${siteDone}${st ? ' / ' + st[1] : '명'}` : '지점 선택';
+  const st = SITES.find((s) => s[0] === db.site);
+  $('siteChip').textContent = db.site ? `${db.site} · ${siteDone}${st && st[1] ? ' / ' + st[1] : '명'}` : '지점 선택';
   $('boostChip').style.display = db.boost ? '' : 'none';
   const unsaved = db.records.length - (db.bkCount || 0);
   const bk = $('bkChip');
@@ -254,67 +334,118 @@ function render() {
   bk.classList.toggle('due', unsaved >= 20);
 
   const s = $('screen');
-  if (step === 'q2') {
-    s.innerHTML = `<div class="crumb"><span>${db.site || '지점을 먼저 선택하세요'}</span><span></span></div>
-      <div class="q">클럽디 오아시스 가보셨어요? 몇 번 가보셨어요?</div>
-      <div class="grid g1">
-        <button class="opt big" onclick="pickQ2(0)">안 가봤다<small>${db.boost ? '→ 종료 (추가 표본)' : '→ 안 간 이유'}</small></button>
-        <button class="opt big" onclick="pickQ2(1)">1번<small>→ 마지막 방문 시기</small></button>
-        <button class="opt big" onclick="pickQ2(2)">2번 이상<small>→ 마지막 방문 시기</small></button>
+  if (step === 'sq1') {
+    s.innerHTML = `<div class="crumb"><span>${esc(db.site || '지점을 먼저 선택하세요')}</span><span>3번째 사람에게 접근</span></div>
+      <div class="q">부산에 사세요?<small>실제 거주 기준 · 관광객, 타 지역에서 통근·통학하는 사람은 "아니오"</small></div>
+      <div class="grid g2">
+        <button class="opt big yes" onclick="pickSQ1(true)">예<small>→ 연령대</small></button>
+        <button class="opt big no" onclick="pickSQ1(false)">아니오<small>→ 비대상 종료</small></button>
       </div>
       <div class="actions two">
         <button class="act ref" onclick="endEarly('거절')">거절</button>
         <button class="act undo" onclick="undo()">↶ 실행 취소</button></div>`;
-  } else if (step === 'q3') {
-    s.innerHTML = `<div class="crumb"><span>${cur.q2}</span><button onclick="back()">← 이전</button></div>
+  } else if (step === 'sq2') {
+    s.innerHTML = `${crumb()}
+      <div class="q">실례지만 연령대가 어떻게 되세요?</div>
+      <div class="grid g4">
+        ${AGES.map(([a], i) => `<button class="opt big" onclick="pickAge(${i})">${a}</button>`).join('')}
+        <button class="opt no" onclick="pickAge(-1)">19세 미만<small>→ 비대상 종료</small></button>
+      </div>${stopBtn}`;
+  } else if (step === 'q1') {
+    s.innerHTML = `${crumb()}
+      <div class="q">클럽디 오아시스 가보셨어요? 몇 번 가보셨어요?</div>
+      <div class="grid g1">
+        <button class="opt big" onclick="pickQ1(0)">안 가봤다<small>${db.boost ? '→ 종료 (추가 표본)' : '→ 안 가본 이유'}</small></button>
+        <button class="opt big" onclick="pickQ1(1)">1번<small>→ 마지막 방문 시기</small></button>
+        <button class="opt big" onclick="pickQ1(2)">2번 이상<small>→ 마지막 방문 시기</small></button>
+      </div>${stopBtn}`;
+  } else if (step === 'q2') {
+    const nextOf = (k) => k === '1년 넘음' ? '다시 안 가는 이유' : (cur.q1 === '1번' ? '방문 의향' : '계속 이용하는 이유');
+    s.innerHTML = `${crumb()}
       <div class="q">마지막으로 가신 게 언제예요?</div>
-      <div class="grid g1">${Q3.map(([k, label]) => `<button class="opt big" onclick="pickQ3('${k}')">${label}</button>`).join('')}</div>
-      <button class="stop" onclick="stopMid()">응답 중단</button>`;
-  } else if (step === 'q4a' || step === 'q4b') {
-    const isA = step === 'q4a'; const list = isA ? REASON_A : REASON_B;
-    s.innerHTML = `<div class="crumb"><span>${cur.q2}${cur.q3 ? ' · ' + cur.q3 : ''}</span><button onclick="back()">← 이전</button></div>
-      <div class="q">${isA ? '안 가본 가장 큰 이유 하나는?' : '다시(요즘) 안 가는 가장 큰 이유 하나는?'}</div>
-      <div class="grid g3 reason">${list.map((t, i) => `<button class="opt" onclick="pickReason(${i})">${CIRCLE[i]} ${t}</button>`).join('')}</div>
-      <button class="stop" onclick="stopMid()">응답 중단</button>`;
+      <div class="grid g1">${Q2.map(([k, label, sub], i) => `<button class="opt big" onclick="pickQ2(${i})">${label}<small>${sub} → ${nextOf(k)}</small></button>`).join('')}</div>
+      ${stopBtn}`;
+  } else if (step === 'q3') {
+    const R = REASONS[rtypeOf()]; const sel = cur.sel || [];
+    s.innerHTML = `${crumb()}
+      <div class="q">${R.q}<small>최대 2개 · 먼저 말한 것이 1순위 · 다시 누르면 취소</small></div>
+      <div class="grid g3 reason">${R.list.map((txt, i) => {
+        const k = sel.indexOf(i);
+        const label = txt === '기타' && k >= 0 && cur.etc ? `기타: ${esc(cur.etc)}` : txt;
+        return `<button class="opt ${k >= 0 ? 'sel' : ''}" onclick="pickR(${i})">${k >= 0 ? `<span class="rank">${k + 1}순위</span>` : ''}${CIRCLE[i]} ${label}</button>`;
+      }).join('')}</div>
+      <div class="foot"><button class="act next" onclick="nextFromQ3()" ${sel.length ? '' : 'disabled'}>${sel.length === 1 ? '1개만 선택하고 다음 →' : '다음 →'}</button>${stopBtn}</div>`;
+  } else if (step === 'q4') {
+    s.innerHTML = `${crumb()}
+      <div class="q">앞으로 1년 안에 (다시) 가 볼 생각 있으세요?</div>
+      <div class="grid g1">${Q4.map((t, i) => `<button class="opt big" onclick="pickQ4(${i})">${t}</button>`).join('')}</div>
+      ${stopBtn}`;
   }
 }
 
 function needSite() { if (!db.site) { openSites(); return true; } return false; }
-function pickQ2(i) {
+function pickSQ1(yes) {
   if (needSite()) return;
-  cur = { q2: Q2[i] };
-  if (i === 0) { if (db.boost) addRecord('완료'); else { step = 'q4a'; render(); } }
-  else { step = 'q3'; render(); }
+  if (!yes) { cur = { hist: [] }; addRecord('비대상(비부산)'); return; }
+  go('sq2');
 }
-function pickQ3(k) {
-  cur.q3 = k;
-  if (cur.q2 === '2번 이상' && k === '2026') addRecord('완료');
-  else { step = 'q4b'; render(); }
+function pickAge(i) {
+  if (i < 0) { addRecord('비대상(미성년)'); return; }
+  cur.age = AGES[i][0]; go('q1');
 }
-function pickReason(i) {
-  const isA = step === 'q4a'; const list = isA ? REASON_A : REASON_B;
-  addRecord('완료', { q4type: isA ? 'A' : 'B', q4no: i + 1, q4text: list[i] });
+function pickQ1(i) {
+  cur.q1 = Q1[i];
+  if (i === 0) { if (db.boost) addRecord('완료'); else go('q3'); }
+  else go('q2');
 }
-function back() {
-  if (step === 'q3') { step = 'q2'; delete cur.q3; }
-  else if (step === 'q4a') { step = 'q2'; }
-  else if (step === 'q4b') { step = 'q3'; delete cur.q3; }
-  render();
+function pickQ2(i) {
+  cur.q2 = Q2[i][0];
+  if (cur.q2 === '1년 넘음') go('q3');
+  else if (cur.q1 === '1번') go('q4');
+  else go('q3');
 }
-function endEarly(outcome) { if (needSite()) return; cur = {}; addRecord(outcome); }
-function stopMid() { confirmBox('응답 중단', '지금까지의 답을 "중단"으로 기록하고 처음 화면으로 돌아갑니다.', () => addRecord('중단'), '중단 기록'); }
+let advTimer;
+function pickR(i) {
+  const list = REASONS[rtypeOf()].list;
+  const sel = cur.sel ? cur.sel.slice() : [];
+  const k = sel.indexOf(i);
+  if (k >= 0) { sel.splice(k, 1); if (list[i] === '기타') delete cur.etc; cur.sel = sel; clearTimeout(advTimer); render(); return; }
+  if (sel.length >= 2) return;
+  const add = () => {
+    sel.push(i); cur.sel = sel; render();
+    if (sel.length === 2) advTimer = setTimeout(nextFromQ3, 250);
+  };
+  if (list[i] === '기타') openEtc(add); else add();
+}
+function nextFromQ3() {
+  if (step !== 'q3' || !(cur.sel && cur.sel.length)) return;
+  if (rtypeOf() === 'C') addRecord('완료'); else go('q4');
+}
+function pickQ4(i) { cur.q4 = Q4[i]; addRecord('완료'); }
+
+function endEarly(outcome) { if (needSite()) return; cur = { hist: [] }; addRecord(outcome); }
+function stopMid() { confirmBox('응답 중단', '지금까지의 답을 "중단"으로 기록하고 처음 화면으로 돌아갑니다.', () => { clearTimeout(advTimer); addRecord('중단'); }, '중단 기록'); }
 function undo() {
   const last = db.records[db.records.length - 1];
   if (!last) { toast('지울 기록이 없습니다'); return; }
-  const desc = [last.time, last.site, last.outcome, last.q2, last.q3, last.q4text].filter(Boolean).join(' · ');
+  const desc = [last.time, last.site, last.outcome, last.age, last.q1, last.q2, last.r1, last.r2, last.q4].filter(Boolean).join(' · ');
   confirmBox('직전 기록 삭제', `${desc}\n이 기록 1건을 지웁니다.`, () => { db.records.pop(); save(); render(); toast('직전 기록을 지웠습니다'); }, '삭제');
+}
+
+// 기타 내용 입력
+function openEtc(onDone) {
+  const ov = $('etcOv'), inp = $('etcIn');
+  inp.value = ''; ov.classList.add('show'); setTimeout(() => inp.focus(), 50);
+  const close = (keep) => { if (keep) { const v = inp.value.trim(); if (v) cur.etc = v; } inp.blur(); ov.classList.remove('show'); onDone(); };
+  $('etcOk').onclick = () => close(true);
+  $('etcSkip').onclick = () => close(false);
+  inp.onkeydown = (e) => { if (e.key === 'Enter') close(true); };
 }
 
 // ===================== 지점 =====================
 function openSites() {
-  const mk = (name, target, day) => `<button class="site ${db.site === name ? 'on' : ''}" onclick="setSite('${name}')">${name}<small>${day ? day + ' · ' : ''}${target ? '목표 ' + target + '명' : '보충'} · 완료 ${completes().filter((r) => r.site === name).length}</small></button>`;
-  $('sitesMain').innerHTML = SITES_MAIN.map(([n, t, d]) => mk(n, t, d)).join('');
-  $('sitesExtra').innerHTML = SITES_EXTRA.map((n) => mk(n)).join('');
+  const mk = (name, target, day) => `<button class="site ${db.site === name ? 'on' : ''}" onclick="setSite('${name}')">${name}<small>${day ? day + ' · ' : ''}${target ? '목표 ' + target + '명' : '계획 외'} · 완료 ${completes().filter((r) => r.site === name).length}</small></button>`;
+  $('sitesMain').innerHTML = SITES.map(([n, t, d]) => mk(n, t, d)).join('');
   $('boostSw').classList.toggle('on', db.boost);
   $('siteOv').classList.add('show');
 }
@@ -326,12 +457,17 @@ function closeSites() { $('siteOv').classList.remove('show'); render(); }
 function openDash() { renderDash(); $('dashOv').classList.add('show'); }
 function closeDash() { $('dashOv').classList.remove('show'); }
 function pct(a, b) { return b ? Math.round(a / b * 1000) / 10 : 0; }
+function diffCell(cur, pop, n) {
+  const d = Math.round((cur - pop) * 10) / 10;
+  const cls = n >= 40 && d <= -5 ? 'low' : (n >= 40 && d >= 5 ? 'high' : '');
+  return `<td class="${cls}">${d > 0 ? '+' : ''}${d}%p</td>`;
+}
 function renderDash() {
   const C = completes(); const n = C.length;
-  const cnt = (k) => C.filter((r) => r.q2 === k).length;
+  const cnt = (k) => C.filter((r) => r.q1 === k).length;
   const none = cnt('안 가봤다'), once = cnt('1번'), multi = cnt('2번 이상');
   const visitors = once + multi;
-  const lapsed = db.records.filter((r) => r.outcome === '완료' && r.q4type === 'B');
+  const contacts = main().length;
   const boostN = db.records.filter((r) => r.boost && r.outcome === '완료').length;
   const unsaved = db.records.length - (db.bkCount || 0);
   let h = `<div class="${unsaved >= 20 ? 'warn' : 'dnote'}" style="margin-bottom:10px">마지막 백업: ${db.bkAt || '없음'} · 백업 안 된 기록 ${unsaved}건</div>
@@ -339,62 +475,86 @@ function renderDash() {
     <div class="kpi"><b>${n}</b><span>완료 / ${TARGET} (${pct(n, TARGET)}%)</span></div>
     <div class="kpi"><b>${pct(visitors, n)}%</b><span>방문 경험률<br>방문자 ${visitors} ÷ 완료 ${n}</span></div>
     <div class="kpi"><b>${pct(multi, visitors)}%</b><span>재방문율<br>2번 이상 ${multi} ÷ 방문자 ${visitors}</span></div>
-    <div class="kpi"><b>${lapsed.length}</b><span>다시 안 가는 이유 응답${boostN ? '<br>(추가 표본 포함)' : ''}</span></div></div>`;
+    <div class="kpi"><b>${pct(n, contacts)}%</b><span>완료율<br>완료 ${n} ÷ 전체 접촉 ${contacts}</span></div></div>`;
 
-  const bySite = {};
-  db.records.forEach((r) => { bySite[r.site] = bySite[r.site] || { done: 0, ref: 0, stop: 0, boost: 0 };
-    const o = bySite[r.site];
-    if (r.outcome === '완료') { if (r.boost) o.boost++; else o.done++; }
-    else if (r.outcome === '거절') o.ref++; else if (r.outcome === '중단') o.stop++; });
-  const over = AREAS.map(([nm, tg, sites]) => [nm, tg, C.filter((r) => sites.includes(r.site)).length]).filter(([, tg, c]) => c > tg * 1.1);
-  if (over.length) h += `<div class="warn">${over.map(([nm, tg, c]) => `${nm} ${c}명 (목표 ${tg}명)`).join(', ')}: 목표를 넘었습니다. 다른 권역을 먼저 채우세요.</div>`;
+  // 인구 비중과 5%p 이상 차이 나는 권역·연령대 안내 (40명 이후)
+  if (n >= 40) {
+    const gaps = [];
+    AGES.forEach(([nm, p]) => { const d = pct(C.filter((r) => r.age === nm).length, n) - p; if (Math.abs(d) >= 5) gaps.push(`${nm} ${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}%p`); });
+    if (gaps.length) h += `<div class="warn">부산 인구 비중과 차이가 큰 연령대: ${gaps.join(', ')}. 남은 일정에서 부족한 쪽 접촉에 신경 쓰세요 (최종 차이는 가중치로 보정).</div>`;
+  }
 
   h += `<div class="twocol"><div>`;
-  h += `<h3>권역별 (거점 기준)</h3><table><tr><th>권역</th><th>완료</th><th>목표</th><th></th></tr>`;
-  AREAS.forEach(([nm, tg, sites]) => { const c = C.filter((r) => sites.includes(r.site)).length;
-    h += `<tr><td>${nm}</td><td class="${c >= tg ? 'done' : ''}">${c}</td><td>${tg}</td><td><div class="pbar"><i style="width:${Math.min(100, c / tg * 100)}%"></i></div></td></tr>`; });
+  // 권역 (조사 거점 기준)
+  h += `<h3>권역별 <small>조사 거점 기준</small></h3><table><tr><th>권역</th><th>완료</th><th>목표</th><th>인구 비중</th><th></th></tr>`;
+  AREAS.forEach(([nm, tg, p, sites]) => { const c = C.filter((r) => sites.includes(r.site)).length;
+    h += `<tr><td>${nm}</td><td class="${c >= tg ? 'done' : ''}">${c}</td><td>${tg}</td><td>${p}%</td><td><div class="pbar"><i style="width:${Math.min(100, c / tg * 100)}%"></i></div></td></tr>`; });
   h += `</table>`;
-  // site table
-  h += `<h3>지점별</h3><table><tr><th>지점</th><th>완료</th><th>목표</th><th>거절</th><th>중단</th></tr>`;
-  const names = [...SITES_MAIN.map((x) => x[0]), ...SITES_EXTRA].filter((nm) => bySite[nm]);
-  names.forEach((nm) => { const o = bySite[nm]; const tg = (SITES_MAIN.find((x) => x[0] === nm) || [])[1];
-    h += `<tr><td>${nm}</td><td class="${tg && o.done >= tg ? 'done' : ''}">${o.done}${o.boost ? ` (+${o.boost})` : ''}</td><td>${tg || '-'}</td><td>${o.ref}</td><td>${o.stop}</td></tr>`; });
-  if (!names.length) h += `<tr><td colspan="5" style="text-align:center;color:#6B7280">아직 기록이 없습니다</td></tr>`;
+  // 연령대
+  h += `<h3>연령대별 <small>할당 없음 · 가중 보정용</small></h3><table><tr><th>연령대</th><th>완료</th><th>현재</th><th>인구</th><th>차이</th></tr>`;
+  AGES.forEach(([nm, p]) => { const c = C.filter((r) => r.age === nm).length;
+    h += `<tr><td>${nm}</td><td>${c}</td><td>${pct(c, n)}%</td><td>${p}%</td>${diffCell(pct(c, n), p, n)}</tr>`; });
   h += `</table>`;
-  // visit distribution
-  h += `<h3>방문 여부·횟수</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
+  // 지점별
+  const bySite = {};
+  db.records.forEach((r) => { bySite[r.site] = bySite[r.site] || { done: 0, ref: 0, stop: 0, out: 0, boost: 0 };
+    const o = bySite[r.site];
+    if (r.outcome === '완료') { if (r.boost) o.boost++; else o.done++; }
+    else if (r.outcome === '거절') o.ref++; else if (r.outcome === '중단') o.stop++; else if (isOut(r.outcome)) o.out++; });
+  h += `<h3>지점별</h3><table><tr><th>지점</th><th>완료</th><th>목표</th><th>거절</th><th>중단</th><th>비대상</th></tr>`;
+  const names = SITES.map((x) => x[0]).filter((nm) => bySite[nm]);
+  names.forEach((nm) => { const o = bySite[nm]; const tg = (SITES.find((x) => x[0] === nm) || [])[1];
+    h += `<tr><td>${nm}</td><td class="${tg && o.done >= tg ? 'done' : ''}">${o.done}${o.boost ? ` (+${o.boost})` : ''}</td><td>${tg || '-'}</td><td>${o.ref}</td><td>${o.stop}</td><td>${o.out}</td></tr>`; });
+  if (!names.length) h += `<tr><td colspan="6" style="text-align:center;color:#6B7280">아직 기록이 없습니다</td></tr>`;
+  h += `</table>`;
+  // 일자별
+  const byDay = {};
+  C.forEach((r) => { byDay[r.date] = (byDay[r.date] || 0) + 1; });
+  h += `<h3>일자별 완료 <small>하루 목표 100명</small></h3><table><tr><th>날짜</th><th>완료</th></tr>`;
+  Object.entries(byDay).forEach(([d, c]) => { h += `<tr><td>${d}</td><td class="${c >= 100 ? 'done' : ''}">${c}</td></tr>`; });
+  if (!Object.keys(byDay).length) h += `<tr><td colspan="2" style="text-align:center;color:#6B7280">-</td></tr>`;
+  h += `</table></div><div>`;
+
+  // 방문 여부·횟수
+  h += `<h3>방문 여부·횟수 (Q1)</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
     <tr><td>안 가봤다</td><td>${none}</td><td>${pct(none, n)}%</td></tr>
     <tr><td>1번</td><td>${once}</td><td>${pct(once, n)}%</td></tr>
     <tr><td>2번 이상</td><td>${multi}</td><td>${pct(multi, n)}%</td></tr></table>`;
-  // last visit
-  const V = C.filter((r) => r.q2 === '1번' || r.q2 === '2번 이상');
-  const lv = (k) => V.filter((r) => r.q3 === k).length;
-  h += `<h3>마지막 방문 시기 (방문자 ${V.length}명)</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
-    ${Q3.map(([k, label]) => `<tr><td>${label}</td><td>${lv(k)}</td><td>${pct(lv(k), V.length)}%</td></tr>`).join('')}</table>`;
-  // daily
-  const byDay = {};
-  C.forEach((r) => { byDay[r.date] = (byDay[r.date] || 0) + 1; });
-  h += `<h3>일자별 완료</h3><table><tr><th>날짜</th><th>완료</th></tr>`;
-  Object.entries(byDay).forEach(([d, c]) => { h += `<tr><td>${d}</td><td>${c}</td></tr>`; });
-  if (!Object.keys(byDay).length) h += `<tr><td colspan="2" style="text-align:center;color:#6B7280">-</td></tr>`;
-  h += `</table></div><div>`;
-  const reasonTable = (type, list, title) => {
-    const rs = db.records.filter((r) => r.outcome === '완료' && r.q4type === type); const tot = rs.length;
-    let t = `<h3>${title} (${tot}명)</h3><table><tr><th>보기</th><th>응답</th><th>비율</th></tr>`;
-    list.map((txt, i) => [txt, rs.filter((r) => r.q4no === i + 1).length]).sort((a, b) => b[1] - a[1])
-      .forEach(([txt, c]) => { t += `<tr><td>${txt}</td><td>${c}</td><td>${pct(c, tot)}%</td></tr>`; });
+  // 마지막 방문
+  const V = C.filter((r) => r.q1 === '1번' || r.q1 === '2번 이상');
+  h += `<h3>마지막 방문 시기 (Q2, 방문자 ${V.length}명)</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
+    ${Q2.map(([k, label]) => { const c = V.filter((r) => r.q2 === k).length; return `<tr><td>${label}</td><td>${c}</td><td>${pct(c, V.length)}%</td></tr>`; }).join('')}</table>`;
+  // 방문 의향
+  const W = C.filter((r) => r.q4);
+  h += `<h3>향후 1년 내 방문 의향 (Q4, ${W.length}명)</h3><table><tr><th>응답</th><th>인원</th><th>비율</th></tr>
+    ${Q4.map((k) => { const c = W.filter((r) => r.q4 === k).length; return `<tr><td>${k}</td><td>${c}</td><td>${pct(c, W.length)}%</td></tr>`; }).join('')}</table>`;
+  // 이유
+  const reasonTable = (type) => {
+    const R = REASONS[type];
+    const rs = db.records.filter((r) => r.outcome === '완료' && r.rtype === type); const tot = rs.length;
+    const hasBoost = rs.some((r) => r.boost);
+    let t = `<h3>${R.title} · ${tot}명${hasBoost ? ' <small>추가 표본 포함</small>' : ''}</h3><table><tr><th>보기</th><th>1순위</th><th>1+2순위</th><th>1순위 비율</th></tr>`;
+    R.list.map((txt, i) => [txt, rs.filter((r) => Number(r.r1no) === i + 1).length, rs.filter((r) => Number(r.r1no) === i + 1 || Number(r.r2no) === i + 1).length])
+      .sort((a, b) => b[1] - a[1] || b[2] - a[2])
+      .forEach(([txt, c1, c2]) => { t += `<tr><td>${txt}</td><td>${c1}</td><td>${c2}</td><td>${pct(c1, tot)}%</td></tr>`; });
     return t + `</table>`;
   };
-  h += reasonTable('A', REASON_A, '안 가본 이유') + reasonTable('B', REASON_B, '다시 안 가는 이유');
+  h += reasonTable('A') + reasonTable('B') + reasonTable('C');
+  const etcs = db.records.filter((r) => r.etc).map((r) => esc(r.etc));
+  if (etcs.length) h += `<h3>기타 내용 (${etcs.length})</h3><div class="dnote">${etcs.join(' / ')}</div>`;
+  if (boostN) h += `<div class="dnote" style="margin-top:10px">추가 표본 완료 ${boostN}명은 위 비율·권역·연령 집계에서 제외 (이유 표에만 포함)</div>`;
   h += `</div></div>`;
   $('dashBody').innerHTML = h;
 }
 
 // ===================== 내보내기 =====================
-function csvCell(v) { const s = String(v ?? ''); return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
+const COLS = [['번호', 'id'], ['일시(UTC)', 'iso'], ['날짜', 'date'], ['시각', 'time'], ['지점', 'site'], ['표본구분', 'boost'], ['종료유형', 'outcome'],
+  ['연령대', 'age'], ['권역(거점)', 'area'], ['방문횟수', 'q1'], ['마지막방문', 'q2'], ['이유보기', 'rtype'],
+  ['이유1번호', 'r1no'], ['이유1', 'r1'], ['이유2번호', 'r2no'], ['이유2', 'r2'], ['기타내용', 'etc'], ['방문의향', 'q4']];
+function csvCell(v) { const s = String(v ?? ''); return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }
 async function exportCSV() {
-  const head = ['번호', '일시(UTC)', '날짜', '시각', '지점', '표본구분', '종료유형', '방문횟수', '마지막방문', '이유보기', '이유번호', '이유'];
-  const rows = db.records.map((r) => [r.id, r.iso, r.date, r.time, r.site, r.boost ? '추가' : '본조사', r.outcome, r.q2, r.q3, r.q4type, r.q4no, r.q4text]);
+  const head = COLS.map((c) => c[0]);
+  const rows = db.records.map((r) => COLS.map(([, k]) => k === 'boost' ? (r.boost ? '추가' : '본조사') : r[k]));
   const csv = '﻿' + [head, ...rows].map((row) => row.map(csvCell).join(',')).join('\r\n');
   const t = nowParts();
   const name = `oasis_survey_${t.date.replace(/-/g, '')}_${t.time.slice(0, 5).replace(':', '')}.csv`;
@@ -413,7 +573,7 @@ function markBackup() {
 }
 // CSV 복원: 내보낸 파일을 다시 읽어 기록을 되살림
 function parseCSV(text) {
-  text = text.replace(/^\uFEFF/, '');
+  text = text.replace(/^﻿/, '');
   const rows = []; let row = [], cell = '', q = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i];
@@ -434,13 +594,16 @@ function importCSV(input) {
     const rows = parseCSV(String(rd.result));
     const head = rows.shift() || [];
     const ix = (k) => head.indexOf(k);
-    const need = ['번호', '날짜', '시각', '지점', '표본구분', '종료유형', '방문횟수'];
-    if (need.some((k) => ix(k) < 0)) { toast('이 도구에서 내보낸 CSV가 아닙니다'); return; }
-    const recs = rows.map((r) => ({
-      id: Number(r[ix('번호')]) || 0, iso: r[ix('일시(UTC)')] || '', date: r[ix('날짜')], time: r[ix('시각')], site: r[ix('지점')],
-      boost: r[ix('표본구분')] === '추가', outcome: r[ix('종료유형')], q2: r[ix('방문횟수')] || '', q3: r[ix('마지막방문')] || '',
-      q4type: r[ix('이유보기')] || '', q4no: r[ix('이유번호')] ? Number(r[ix('이유번호')]) : '', q4text: r[ix('이유')] || '',
-    }));
+    const need = ['번호', '날짜', '시각', '지점', '표본구분', '종료유형', '연령대', '방문횟수'];
+    if (need.some((k) => ix(k) < 0)) { toast('이 도구(새 문항 버전)에서 내보낸 CSV가 아닙니다'); return; }
+    const recs = rows.map((r) => {
+      const o = {};
+      COLS.forEach(([h, k]) => { o[k] = ix(h) >= 0 ? (r[ix(h)] ?? '') : ''; });
+      o.id = Number(o.id) || 0; o.boost = o.boost === '추가';
+      o.r1no = o.r1no ? Number(o.r1no) : ''; o.r2no = o.r2no ? Number(o.r2no) : '';
+      if (!o.area) o.area = areaOf(o.site);
+      return o;
+    });
     confirmBox('CSV로 복원', `지금 기록 ${db.records.length}건을 파일의 ${recs.length}건으로 바꿉니다.`, () => {
       db.records = recs; db.nextId = recs.reduce((m, r) => Math.max(m, r.id), 0) + 1; db.bkCount = recs.length; save(); render(); renderDash();
       toast(`${recs.length}건을 복원했습니다`);
